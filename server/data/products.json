@@ -1,0 +1,26 @@
+[
+  {
+    "id": "prod_001",
+    "name": "Camiseta Base Off-White",
+    "description": "Corte reto, algodão penteado 180g, gola careca reforçada.",
+    "price": 89.9,
+    "sizes": ["P", "M", "G", "GG"],
+    "image": null
+  },
+  {
+    "id": "prod_002",
+    "name": "Camiseta Base Preta",
+    "description": "Mesmo modelo Base, na versão preta profunda que não desbota fácil.",
+    "price": 89.9,
+    "sizes": ["P", "M", "G"],
+    "image": null
+  },
+  {
+    "id": "prod_003",
+    "name": "Camiseta Oversized Argila",
+    "description": "Caimento solto, ombro caído, tecido mais encorpado.",
+    "price": 109.9,
+    "sizes": ["M", "G", "GG"],
+    "image": null
+  }
+]

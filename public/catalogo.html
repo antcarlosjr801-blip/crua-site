@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo — CRUA</title>
+<meta name="description" content="Catálogo completo de camisetas CRUA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">CRU<span>A</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html" class="active">Catálogo</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Catálogo</h2>
+      <span class="count" id="catalog-count"></span>
+    </div>
+    <div class="grid" id="catalog-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 CRUA. Todos os direitos reservados.</p>
+    <p>Feito à mão, sem pressa.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="buy-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <button class="modal-close" aria-label="Fechar">&times;</button>
+    <h3 id="buy-title">Comprar</h3>
+    <p style="margin-top:-8px; font-family:'JetBrains Mono',monospace; font-size:0.85rem;" id="buy-product-name"></p>
+    <form id="buy-form">
+      <div class="row">
+        <label for="buy-size">Tamanho</label>
+        <select id="buy-size"></select>
+      </div>
+      <div class="row">
+        <label for="buy-note">Observação (opcional)</label>
+        <textarea id="buy-note" rows="2" placeholder="Ex: cor, entrega, dúvida..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn accent small" id="send-whatsapp">Enviar no WhatsApp</button>
+        <button type="button" class="btn outline small" id="send-instagram">Abrir Instagram</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

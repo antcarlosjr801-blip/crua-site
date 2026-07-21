@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — CRUA</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="robots" content="noindex">
+<style>
+  .admin-wrap{max-width:760px; margin:0 auto; padding:40px 24px 80px}
+  .login-box{max-width:340px; margin:80px auto; background:var(--bg-card); border:2px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:6px 6px 0 var(--line)}
+  .login-box h1{font-family:'Archivo Black',sans-serif; font-size:1.4rem; margin-top:0}
+  .field{display:flex; flex-direction:column; gap:6px; margin-bottom:14px}
+  .field label{font-family:'JetBrains Mono',monospace; font-size:0.78rem; text-transform:uppercase; color:var(--ink-soft)}
+  .field input, .field textarea{padding:10px; border:2px solid var(--line); border-radius:var(--radius); font-family:inherit; font-size:0.95rem; background:var(--bg)}
+  .error-msg{color:var(--accent); font-size:0.85rem; margin:8px 0 0; font-family:'JetBrains Mono',monospace}
+  .admin-list{display:flex; flex-direction:column; gap:14px; margin-top:28px}
+  .admin-item{display:flex; gap:14px; align-items:center; background:var(--bg-card); border:2px solid var(--line); border-radius:var(--radius); padding:14px}
+  .admin-item .thumb{width:64px; height:64px; border:2px dashed var(--umber); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:var(--ink-soft); text-align:center; overflow:hidden}
+  .admin-item .thumb img{width:100%; height:100%; object-fit:cover}
+  .admin-item .info{flex:1; min-width:0}
+  .admin-item .info strong{display:block}
+  .admin-item .info span{font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--ink-soft)}
+  .admin-item .actions{display:flex; gap:8px}
+  .top-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">CRU<span>A</span></a>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--ink-soft)">Painel administrativo</span>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div class="login-box" id="login-box">
+  <h1>Entrar no painel</h1>
+  <div class="field">
+    <label for="login-password">Senha</label>
+    <input type="password" id="login-password" autocomplete="current-password">
+  </div>
+  <button class="btn accent" id="login-btn" style="width:100%; justify-content:center">Entrar</button>
+  <p class="error-msg hidden" id="login-error">Senha incorreta.</p>
+</div>
+
+<!-- PAINEL -->
+<div class="admin-wrap hidden" id="admin-panel">
+  <div class="top-bar">
+    <h2 style="font-family:'Archivo Black',sans-serif">Produtos</h2>
+    <button class="btn outline small" id="logout-btn">Sair</button>
+  </div>
+
+  <form id="product-form" enctype="multipart/form-data" style="margin-top:24px; background:var(--bg-card); border:2px solid var(--line); border-radius:var(--radius); padding:20px">
+    <input type="hidden" id="product-id">
+    <h3 id="form-title" style="font-family:'Archivo Black',sans-serif; margin-top:0">Novo produto</h3>
+    <div class="field">
+      <label for="f-name">Nome</label>
+      <input type="text" id="f-name" required>
+    </div>
+    <div class="field">
+      <label for="f-desc">Descrição</label>
+      <textarea id="f-desc" rows="2"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-price">Preço (R$)</label>
+      <input type="number" id="f-price" step="0.01" min="0" required>
+    </div>
+    <div class="field">
+      <label for="f-sizes">Tamanhos (separados por vírgula, ex: P, M, G)</label>
+      <input type="text" id="f-sizes" placeholder="P, M, G, GG">
+    </div>
+    <div class="field">
+      <label for="f-image">Foto</label>
+      <input type="file" id="f-image" accept="image/png, image/jpeg, image/webp">
+    </div>
+    <div class="modal-actions">
+      <button type="submit" class="btn accent small">Salvar produto</button>
+      <button type="button" class="btn outline small hidden" id="cancel-edit">Cancelar edição</button>
+    </div>
+    <p class="error-msg hidden" id="form-error"></p>
+  </form>
+
+  <div class="admin-list" id="admin-list"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

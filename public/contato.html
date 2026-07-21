@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — CRUA</title>
+<meta name="description" content="Fale com a CRUA pelo WhatsApp ou Instagram.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">CRU<span>A</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html" class="active">Contato</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="hero-eyebrow">Fale com a gente</p>
+    <h1 style="font-family:'Archivo Black',sans-serif; font-size:clamp(2rem,4vw,3rem); margin:0 0 32px;">Contato</h1>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>WhatsApp</h3>
+        <p style="color:var(--ink-soft)">Dúvidas sobre tamanho, prazo ou pedido personalizado — resposta rápida por aqui.</p>
+        <a class="btn accent" id="wpp-link" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <h3>Instagram</h3>
+        <p style="color:var(--ink-soft)">Acompanhe lançamentos e bastidores da produção.</p>
+        <a class="btn outline" id="ig-link" href="#" target="_blank" rel="noopener">@crua.oficial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 CRUA. Todos os direitos reservados.</p>
+    <p>Feito à mão, sem pressa.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cfg = window.SITE_CONFIG;
+    document.getElementById("wpp-link").href = `https://wa.me/${cfg.whatsappNumber}`;
+    document.getElementById("ig-link").href = `https://instagram.com/${cfg.instagramUser}`;
+    document.getElementById("ig-link").textContent = `@${cfg.instagramUser}`;
+  });
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
